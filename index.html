@@ -73,7 +73,7 @@ nav{position:sticky;top:0;z-index:60;background:rgba(247,241,227,.92);backdrop-f
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Fraunces",serif;font-weight:900;font-size:22px}
 .logo .mark{width:38px;height:38px;border-radius:10px;background:var(--brown);color:#f3d9a4;display:grid;place-items:center;font-size:19px}
 .logo small{display:block;font-family:"Plus Jakarta Sans";font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em}
-.nav-links{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:600}
+.nav-links{margin-left:auto;display:flex;gap:16px;font-size:14px;font-weight:600}
 .nav-links a{text-decoration:none;color:var(--ink2)}
 .nav-links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 22px;font-size:14.5px;transition:transform .15s, box-shadow .15s}
@@ -82,7 +82,7 @@ nav{position:sticky;top:0;z-index:60;background:rgba(247,241,227,.92);backdrop-f
 .btn-dark{background:var(--brown);color:#f7ecd2}
 .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
 .btn-wa{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(31,170,89,.35)}
-@media(max-width:760px){.nav-links{display:none}}
+@media(max-width:980px){.nav-links{display:none}}
 
 /* HERO */
 .hero{background:radial-gradient(900px 500px at 85% -10%,#5a3a17 0%,transparent 55%),linear-gradient(150deg,#170d04,#2b1a08 55%,#1c1005);color:#f7ecd2;border-radius:0 0 34px 34px;overflow:hidden}
@@ -503,6 +503,27 @@ summary::after{content:"+";font-size:22px;color:var(--gold)}
 details[open ] summary::after{content:"–"}
 details .ans{padding:0 20px 18px;color:var(--ink2);font-size:14.5px}
 
+/* REFERRAL */
+.referral{background:linear-gradient(155deg,#0d5131,#083a22 62%,#062e1b);color:#eafff2;border-radius:34px}
+.referral .kicker{color:#7bf0ab}
+.referral h2 em{color:#f3d9a4}
+.referral .lead{color:#c9ecd6}
+.ref-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:start}
+@media(max-width:900px){.ref-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+.ref-steps{list-style:none;margin:0 0 22px;padding:0}
+.ref-steps li{display:flex;gap:16px;padding:15px 0;border-top:1px solid rgba(234,255,242,.16);color:#c9ecd6;font-size:15px}
+.ref-steps li b{color:#fff}
+.ref-steps .n{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:700;font-size:26px;line-height:1.1;color:var(--gold2);flex:none;width:30px}
+.ref-code{display:block;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:#ffe9a8;background:rgba(0,0,0,.28);border:1px dashed rgba(243,217,164,.55);border-radius:12px;padding:11px 14px;word-break:break-all}
+.ref-ledger{background:var(--card);color:var(--ink);border-radius:22px;padding:8px 24px 20px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.ref-ledger .ref-head{display:flex;justify-content:space-between;gap:16px;padding:16px 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--goldtext)}
+.ref-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.ref-row .pkg b{display:block;font-size:16px}
+.ref-row .pkg span{font-size:13px;color:var(--muted)}
+.ref-row .komisi{font-family:"Fraunces",Georgia,serif;font-size:26px;font-weight:900;color:#0d5131;text-align:right;white-space:nowrap}
+.ref-ledger .ref-note{margin:14px 0 0;font-size:13.5px;color:var(--ink2)}
+@media(max-width:520px){.ref-row .komisi{font-size:22px}.ref-ledger{padding:8px 18px 18px}}
+
 .cta-final{background:linear-gradient(150deg,#170d04,#2b1a08);color:#f7ecd2;border-radius:28px;padding:48px 34px;text-align:center}
 .cta-final h2{color:#fff}
 .cta-final p{color:#d9c9a6;max-width:560px;margin:0 auto 24px}
@@ -622,7 +643,7 @@ footer{padding:34px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
 <nav><div class="wrap nav-in">
   <a class="logo" href="#"><span class="mark">♥</span><span>Terkirim<small>Undangan digital · terima beres</small></span></a>
   <div class="nav-links">
-    <a href="#demo">Demo Live</a><a href="#pasangan">Pasangan Adat</a><a href="#tema">Tema &amp; Harga</a><a href="#fitur">Fitur</a><a href="#beres">Terima Beres</a><a href="#cara">Cara Pesan</a><a href="#faq">FAQ</a>
+    <a href="#demo">Demo Live</a><a href="#pasangan">Pasangan Adat</a><a href="#tema">Tema &amp; Harga</a><a href="#fitur">Fitur</a><a href="#beres">Terima Beres</a><a href="#cara">Cara Pesan</a><a href="#referral">Referral</a><a href="#faq">FAQ</a>
   </div>
   <a class="btn btn-gold" href="#harga" style="margin-left:auto">Pesan</a>
 </div></nav>
@@ -986,6 +1007,31 @@ footer{padding:34px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
   <p style="text-align:center;color:var(--muted);font-size:13.5px;margin-top:20px">Lebih dari 300 tamu? Tambah Rp500 per tamu untuk pengiriman WA berikutnya. Hitung pastinya di kalkulator di bawah.</p>
 </div></section>
 
+<!-- REFERRAL -->
+<section class="sec referral" id="referral"><div class="wrap">
+  <p class="kicker">Program Referral</p>
+  <h2>Bantu jual, dapat <em>komisi 30%.</em></h2>
+  <p class="lead">Siapa saja bisa ikut — tidak harus pembeli, tidak harus reseller. Setiap pesanan yang lunas dari tautanmu, kamu dapat 30% dari harga paketnya.</p>
+  <div class="ref-grid">
+    <div>
+      <ol class="ref-steps">
+        <li><span class="n">1</span><span><b>Minta kode referralmu</b> lewat WhatsApp. Satu kode untuk satu orang, supaya komisinya tidak tertukar.</span></li>
+        <li><span class="n">2</span><span><b>Bagikan tautan situs ini</b> dengan kodemu di akhir alamatnya:<span class="ref-code">?ref=KODEKAMU</span></span></li>
+        <li><span class="n">3</span><span><b>Pembeli pesan lewat WhatsApp</b> dari tautan itu — kodemu ikut terkirim otomatis di pesannya, jadi kami tahu itu penjualanmu.</span></li>
+        <li><span class="n">4</span><span><b>Komisi dibayar manual</b> sesudah pembayaran pembeli terkonfirmasi lunas.</span></li>
+      </ol>
+      <a class="btn btn-gold" href="https://wa.me/6285771077006?text=Halo%2C%20saya%20mau%20daftar%20jadi%20referral%20undangan%20digital.%20Mohon%20dibuatkan%20kode%20referral%20untuk%20saya." target="_blank" rel="noopener">💬 Daftar jadi referral</a>
+    </div>
+    <div class="ref-ledger" aria-label="Besar komisi referral per paket">
+      <div class="ref-head"><span>Paket</span><span>Komisi kamu · 30%</span></div>
+      <div class="ref-row"><div class="pkg"><b>Hemat</b><span>harga paket Rp99.000</span></div><div class="komisi">Rp29.700</div></div>
+      <div class="ref-row"><div class="pkg"><b>Premium</b><span>harga paket Rp199.000</span></div><div class="komisi">Rp59.700</div></div>
+      <div class="ref-row"><div class="pkg"><b>Terima Beres</b><span>harga paket Rp399.000</span></div><div class="komisi">Rp119.700</div></div>
+      <p class="ref-note">Komisi dihitung dari harga paket, per pesanan yang sudah lunas, dan dibayar manual sesudah pembayaran pembeli terkonfirmasi.</p>
+    </div>
+  </div>
+</div></section>
+
 <!-- CARA PESAN -->
 <section class="sec" id="cara"><div class="wrap">
   <p class="kicker">Cara Pesan</p>
@@ -1063,6 +1109,7 @@ Dimas Prasetyo &amp; Pasangan</textarea>
       <a class="btn btn-wa" id="waOrder" href="https://wa.me/6285771077006?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20paket%20Terima%20Beres." target="_blank" rel="noopener">💬 Pesan via WhatsApp</a>
       <button class="btn" style="background:rgba(255,255,255,.1);color:#f7ecd2;border:1px solid rgba(247,236,210,.35)" onclick="downloadHTML()">⬇ Download File HTML Mandiri</button>
     </div>
+    <p id="refNote" hidden style="font-size:13.5px;font-weight:700;color:#7bf0ab;margin-top:16px"></p>
     <p style="font-size:12.5px;margin-top:18px;opacity:.75">File HTML mandiri: satu file, buka langsung di Chrome atau hosting di domainmu sendiri — tanpa tulisan platform apa pun di atasnya.</p>
   </div>
 </div></section>
@@ -1678,10 +1725,24 @@ function calc(){var tier=+$("#calcTier").value,g=+$("#calcGuests").value;$("#cal
  var total=tier+extra;$("#calcTotal").textContent="Rp"+total.toLocaleString("id-ID");}
 $("#calcTier").addEventListener("change",calc);$("#calcGuests").addEventListener("input",calc);calc();
 
-/* ORDER */
+/* ORDER + REFERRAL: kode dari alamat (?ref=KODE) ikut terkirim di pesan WA
+   pemesanan, supaya perujuknya ketahuan. Tanpa kode, pesan seperti biasa.
+   Tombol "Daftar jadi referral" sengaja tidak disentuh. */
+var REF_CODE=(function(){try{var r=new URLSearchParams(location.search).get("ref");
+ if(!r)return "";r=r.trim().slice(0,40);
+ return /^[A-Za-z0-9._-]+$/.test(r)?r:""}catch(e){return ""}})();
+function waOrderHref(msg){return "https://wa.me/6285771077006?text="+
+ encodeURIComponent(msg+(REF_CODE?"\nKode referral: "+REF_CODE:""))}
 var chosenPaket="Terima Beres — Rp399rb";
 function setPaket(p){chosenPaket=p;var msg="Halo, saya mau pesan undangan digital paket "+p+". Mohon info langkah selanjutnya.";
- $("#waOrder").href="https://wa.me/6285771077006?text="+encodeURIComponent(msg);toast("Paket dipilih: "+p+" — lanjut ke form di bawah")}
+ $("#waOrder").href=waOrderHref(msg);toast("Paket dipilih: "+p+" — lanjut ke form di bawah")}
+if(REF_CODE){
+ $("#waOrder").href=waOrderHref("Halo, saya mau pesan undangan digital paket "+chosenPaket+".");
+ var waFloat=document.querySelector(".wa-float");
+ if(waFloat)waFloat.href=waOrderHref("Halo, saya mau tanya undangan digital.");
+ var refNote=$("#refNote");
+ if(refNote){refNote.textContent="Kode referral "+REF_CODE+" akan ikut terkirim di pesan WhatsApp-mu.";refNote.hidden=false}
+}
 
 genLinks(true);
 

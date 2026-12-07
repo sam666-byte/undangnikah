@@ -375,6 +375,17 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .photobtn[hidden]{display:none}
 .photonote{font-size:12px;color:var(--muted);margin:8px 0 0}
 @media(max-width:520px){.photorow{flex-wrap:wrap}.photoacts{justify-content:flex-start}}
+/* tautan demo dari pilihan di panel */
+.demo-link{border-top:1px dashed var(--line);padding-top:18px;margin-top:18px}
+.demo-link h4{margin:0 0 5px;font-size:20px}
+.demo-link p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.demo-link-result{margin-top:14px}
+.demo-link-result[hidden],.demo-link-stale[hidden]{display:none}
+.demo-link .demo-link-summary{color:var(--ink2);font-size:13px;line-height:1.6;white-space:pre-line;margin-bottom:10px}
+.demo-link-row{display:flex;gap:8px;align-items:stretch}
+.demo-link-row input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font-family:ui-monospace,monospace;font-size:12px;color:var(--ink)}
+.demo-link .demo-link-stale{color:#8a5a1e;font-weight:700;margin:12px 0 0}
+@media(max-width:520px){.demo-link-row{flex-direction:column}.demo-link-row .copybtn,#btnGenerateLink{width:100%}}
 
 /* KATALOG */
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -527,9 +538,8 @@ details .ans{padding:0 20px 18px;color:var(--ink2);font-size:14.5px}
 .cta-final{background:linear-gradient(150deg,#170d04,#2b1a08);color:#f7ecd2;border-radius:28px;padding:48px 34px;text-align:center}
 .cta-final h2{color:#fff}
 .cta-final p{color:#d9c9a6;max-width:560px;margin:0 auto 24px}
-footer{padding:34px 0 90px;color:var(--muted);font-size:13.5px;text-align:center}
-.wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));max-width:calc(100vw - 36px);z-index:70;background:var(--green);color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px;box-shadow:0 14px 30px rgba(31,170,89,.45);display:flex;gap:8px;align-items:center;font-size:14.5px}
-.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:var(--brown);color:#f7ecd2;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:80}
+footer{padding:34px 0;color:var(--muted);font-size:13.5px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--brown);color:#f7ecd2;padding:12px 22px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:80}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ===== CIRI KHAS BUDAYA: pola latar + motif khas tiap tema ===== */
@@ -861,6 +871,20 @@ footer{padding:34px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
         <button class="btn btn-ghost" onclick="resetCustom()">↺ Reset ke Tema Sage</button>
         <button class="btn btn-dark" onclick="toast('Tampilan ini yang akan dipakai di undanganmu — pilih paket Premium untuk menguncinya')">Pakai Tampilan Ini</button>
       </div>
+      <div class="demo-link" id="demoLinkBox">
+        <h4 class="serif">Sudah cocok dengan pilihanmu?</h4>
+        <p>Generate link dari tema, bunga atau pintu, warna, dan font yang sedang kamu pilih, lalu salin tautannya untuk dikirim ke kami. Saat kami membukanya, demo langsung tampil persis seperti pilihanmu.</p>
+        <button type="button" class="btn btn-gold" id="btnGenerateLink">Generate Link</button>
+        <p class="demo-link-stale" id="demoLinkStale" role="status" hidden>Pilihanmu berubah. Klik Generate Link lagi supaya tautan yang dikirim sesuai pilihan terbaru.</p>
+        <div class="demo-link-result" id="demoLinkResult" aria-live="polite" hidden>
+          <p class="demo-link-summary" id="demoLinkSummary"></p>
+          <div class="demo-link-row">
+            <input id="demoLinkInput" readonly aria-label="Tautan demo pilihanmu">
+            <button type="button" class="copybtn" id="btnCopyDemoLink">Salin Link</button>
+          </div>
+          <!-- Tombol Kirim via WhatsApp disembunyikan sementara sampai nomor baru diberikan. -->
+        </div>
+      </div>
     </div>
   </div>
 </div></section>
@@ -1020,7 +1044,7 @@ footer{padding:34px 0 90px;color:var(--muted);font-size:13.5px;text-align:center
         <li><span class="n">3</span><span><b>Pembeli pesan lewat WhatsApp</b> dari tautan itu — kodemu ikut terkirim otomatis di pesannya, jadi kami tahu itu penjualanmu.</span></li>
         <li><span class="n">4</span><span><b>Komisi dibayar manual</b> sesudah pembayaran pembeli terkonfirmasi lunas.</span></li>
       </ol>
-      <a class="btn btn-gold" href="https://wa.me/6285771077006?text=Halo%2C%20saya%20mau%20daftar%20jadi%20referral%20undangan%20digital.%20Mohon%20dibuatkan%20kode%20referral%20untuk%20saya." target="_blank" rel="noopener">💬 Daftar jadi referral</a>
+      <!-- Tombol Daftar jadi referral disembunyikan sementara sampai nomor baru diberikan. -->
     </div>
     <div class="ref-ledger" aria-label="Besar komisi referral per paket">
       <div class="ref-head"><span>Paket</span><span>Komisi kamu · 30%</span></div>
@@ -1106,7 +1130,7 @@ Dimas Prasetyo &amp; Pasangan</textarea>
     <h2 class="serif">Tanggal sudah dekat?<br><em style="color:var(--gold2)">Biar kami yang kirim.</em></h2>
     <p>Kamu fokus ke persiapan nikah. Undangan, personalisasi nama, sampai pengiriman ke ratusan tamu via WhatsApp — serahkan ke kami.</p>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn-wa" id="waOrder" href="https://wa.me/6285771077006?text=Halo%2C%20saya%20mau%20pesan%20undangan%20digital%20paket%20Terima%20Beres." target="_blank" rel="noopener">💬 Pesan via WhatsApp</a>
+      <!-- Tombol Pesan via WhatsApp disembunyikan sementara sampai nomor baru diberikan. -->
       <button class="btn" style="background:rgba(255,255,255,.1);color:#f7ecd2;border:1px solid rgba(247,236,210,.35)" onclick="downloadHTML()">⬇ Download File HTML Mandiri</button>
     </div>
     <p id="refNote" hidden style="font-size:13.5px;font-weight:700;color:#7bf0ab;margin-top:16px"></p>
@@ -1116,7 +1140,7 @@ Dimas Prasetyo &amp; Pasangan</textarea>
 
 <footer><div class="wrap">Terkirim — Undangan Digital Terima Beres · Tema mulai Rp99rb · Terima Beres termasuk pengiriman WA ke semua tamu<br>© 2026 Terkirim. Dibuat dengan hati, terkirim dengan pasti.</div></footer>
 
-<a class="wa-float" href="https://wa.me/6285771077006?text=Halo%2C%20saya%20mau%20tanya%20undangan%20digital." target="_blank" rel="noopener">💬 Chat WhatsApp</a>
+<!-- Tombol Chat WhatsApp melayang disembunyikan sementara sampai nomor baru diberikan. -->
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1174,7 +1198,7 @@ $("#cover").addEventListener("click",function(e){
 $("#btnReplay").addEventListener("click",function(){openSeq++;opening=false;var cv=$("#cover");cv.classList.remove("hide");$(".inv-body").scrollTop=0;
  var fl=document.getElementById("fxLayer");if(fl)fl.innerHTML="";
  setTimeout(function(){cv.classList.remove("opening")},60);toast("Cover ditutup lagi — ketuk Buka Undangan")});
-var currentThemeKey="sage";
+var currentThemeKey="sage",currentThemeCat="Modern Minimal",currentFont="'Great Vibes',cursive";
 $$(".tabs button").forEach(function(b){b.addEventListener("click",function(){$$(".tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$$(".tabpage").forEach(function(p){p.classList.toggle("on",p.dataset.page===b.dataset.tab)})})});
 function sendRsvp(){var n=$("#rsvpName").value||"Tamu Undangan",s=$("#rsvpStatus").value,m=$("#rsvpMsg").value||"Barakallah, samawa selalu!";
 var div=document.createElement("div");div.className="card2";div.style.textAlign="left";
@@ -1196,7 +1220,12 @@ var ROLES=[
  {key:"--p-flower",label:"Warna Bunga",desc:"mewarnai ulang bunga apa pun yang dipilih — otomatis mengikuti tema, bisa diganti sendiri",presets:["#e8738a","#f2b8c6","#f4a261","#e6bd8f","#a8b98a","#7fb069","#7d94b8","#b8a9d9","#8c1d2f","#f5efe0"]}
 ];
 var state={"--p-primary":"#7a4a21","--p-accent":"#c99a4a","--p-bg":"#fdf8ee","--p-text":"#2a1c0d","--p-flower":"#e6bd8f"};
-function applyRole(key,val){state[key]=val;var scr=$("#screen");scr.style.setProperty(key,val);
+/* Di berkas HTML hasil unduhan, warna pilihan tersimpan sebagai gaya inline
+   pada #screen — baca kembali supaya tidak tertimpa warna bawaan. */
+(function(){var scr=$("#screen");if(!scr)return;Object.keys(state).forEach(function(k){
+ var v=scr.style.getPropertyValue(k).trim();
+ if(/^#[0-9a-fA-F]{6}$/.test(v))state[k]=v.toLowerCase()})})();
+function applyRole(key,val){var changed=state[key]!==val;state[key]=val;var scr=$("#screen");scr.style.setProperty(key,val);
  if(key==="--p-primary"){$("#phone").style.setProperty("--p-primary",val);$("#phone").style.borderColor=val}
  if(key==="--p-accent"){document.documentElement.style.setProperty("--p-accent",val);paintPetals()}
  if(key==="--p-bg"){scr.style.background=val}
@@ -1204,7 +1233,8 @@ function applyRole(key,val){state[key]=val;var scr=$("#screen");scr.style.setPro
  if(key==="--p-flower"){paintPetals();if(typeof onFlowerColorChange==="function")onFlowerColorChange(val)}
  var hexEl=document.getElementById("hex"+key.replace(/[^a-z]/g,""));if(hexEl)hexEl.textContent=val;
  var cp=document.getElementById("cp"+key.replace(/[^a-z]/g,""));if(cp)cp.value=val;
- $$("#roles .sw[data-key='"+key+"']").forEach(function(s){s.classList.toggle("sel",s.dataset.val.toLowerCase()===val.toLowerCase())});}
+ $$("#roles .sw[data-key='"+key+"']").forEach(function(s){s.classList.toggle("sel",s.dataset.val.toLowerCase()===val.toLowerCase())});
+ if(changed&&typeof markDemoLinkStale==="function")markDemoLinkStale();}
 (function buildRoles(){var host=$("#roles");ROLES.forEach(function(r){var id=r.key.replace(/[^a-z]/g,"");
  var div=document.createElement("div");div.className="role";div.id="role"+id;
  var sw=r.presets.map(function(c){return "<button class='sw' data-key='"+r.key+"' data-val='"+c+"' style='background:"+c+"' aria-label='"+r.label+" "+c+"'></button>"}).join("");
@@ -1315,7 +1345,8 @@ function onFlowerColorChange(hex){
 }
 function applyFlower(id,announce){
  var def=flowerDef(id);if(!def)return;
- currentFlower=def.id;
+ var changed=currentFlower!==def.id;currentFlower=def.id;
+ if(changed&&typeof markDemoLinkStale==="function")markDemoLinkStale();
  var scr=$("#screen");if(scr)scr.setAttribute("data-flower",def.id);
  setFlowerImage(def.img,cssFlowerFilter(def,state["--p-flower"]));
  scheduleFlowerRecolor();
@@ -1364,7 +1395,8 @@ function doorDef(id){if(typeof DOORS==="undefined")return null;
  for(var i=0;i<DOORS.length;i++)if(DOORS[i].id===id)return DOORS[i];return DOORS[0]}
 function applyDoor(id,announce){
  var def=doorDef(id);if(!def)return;
- currentDoor=def.id;
+ var changed=currentDoor!==def.id;currentDoor=def.id;
+ if(changed&&typeof markDemoLinkStale==="function")markDemoLinkStale();
  var scr=$("#screen");if(!scr)return;
  scr.setAttribute("data-door",def.id);
  scr.style.setProperty("--door-img",'url("'+def.img+'")');
@@ -1405,7 +1437,9 @@ function applyDoor(id,announce){
    ikut terbawa saat berkas HTML mandiri diunduh dan dibuka lagi. */
 var currentOpener="bunga";
 function applyOpener(mode,announce){
- currentOpener=(mode==="pintu")?"pintu":"bunga";
+ var nextOpener=(mode==="pintu")?"pintu":"bunga",changed=currentOpener!==nextOpener;
+ currentOpener=nextOpener;
+ if(changed&&typeof markDemoLinkStale==="function")markDemoLinkStale();
  var scr=$("#screen");if(scr)scr.setAttribute("data-opener",currentOpener);
  $$("#flowerGrid .floweropt").forEach(function(o){
   var on=currentOpener==="bunga"&&o.dataset.flower===currentFlower;
@@ -1474,13 +1508,18 @@ var THEMES={
 };
 var THEME_FLOWERS={sage:"#e6bd8f",blush:"#f2a7bb",bugis:"#e0b36a",jawa:"#a8b98a",navy:"#8fa8c8",arab:"#5fae8a",tionghoa:"#e05252",jepang:"#f4b8c9",korea:"#f6b8c9",india:"#f59e4c",turki:"#4fa8a0",sunda:"#8fbf7a",minang:"#d94f4f",batak:"#a83a44",bali:"#f28a5c",melayu:"#4fae8a",dayak:"#e09a4c",toraja:"#d96a4f",aceh:"#5fae8a",papua:"#f0a84c",aurora:"#b8a9e8",noir:"#e8e4da",boho:"#e09a72",neon:"#f06ab0",lux:"#e6c87a",maroko:"#f0a878",persia:"#b08fd9",mesir:"#e6c87a",yunani:"#8fc3e8",thailand:"#c9a9e8",vietnam:"#e05252",betawi:"#f28a3c",palembang:"#c94f5c",banjar:"#7fc9a8",sasak:"#c9a0e0",ntt:"#5fae9e"};
 function applyTheme(name,catName){var t=THEMES[name];if(!t)return;
+ var resolvedCat=catName||(typeof THEME_DEFAULT_CAT!=="undefined"?THEME_DEFAULT_CAT[name]:null);
+ if(!resolvedCat&&typeof CATALOG!=="undefined"){for(var i=0;i<CATALOG.length;i++)if(CATALOG[i].theme===name){resolvedCat=CATALOG[i].name;break}}
+ var changed=currentThemeKey!==name||(resolvedCat&&currentThemeCat!==resolvedCat);
  applyRole("--p-primary",t.primary);applyRole("--p-accent",t.accent);applyRole("--p-bg",t.bg);applyRole("--p-text",t.text);if(THEME_FLOWERS[name])applyRole("--p-flower",THEME_FLOWERS[name]);
  ROLES.forEach(function(r){syncChip(r.key)});
  setFont(t.font);
- $$("#themeSel button").forEach(function(b){b.classList.toggle("sel",catName?b.dataset.cat===catName:b.dataset.theme===name)});
- currentThemeKey=name;
- applyThemeVisual(name,catName,t);}
+ $$("#themeSel button").forEach(function(b){b.classList.toggle("sel",resolvedCat?b.dataset.cat===resolvedCat:b.dataset.theme===name)});
+ currentThemeKey=name;if(resolvedCat)currentThemeCat=resolvedCat;
+ if(changed&&typeof markDemoLinkStale==="function")markDemoLinkStale();
+ applyThemeVisual(name,resolvedCat||catName,t);}
 var MOTIFS={sage:"❀",blush:"❁",bugis:"✦",jawa:"❀",navy:"✦",arab:"☾",tionghoa:"囍",jepang:"❀",korea:"❀",india:"❁",turki:"☾",sunda:"❀",minang:"✦",batak:"✦",bali:"❀",melayu:"☾",dayak:"✦",toraja:"✦",aceh:"☾",papua:"✦",aurora:"✦",noir:"♥",boho:"❁",neon:"✦",lux:"✦",maroko:"☾",persia:"❁",mesir:"✦",yunani:"❦",thailand:"❀",vietnam:"❀",betawi:"✦",palembang:"✦",banjar:"☾",sasak:"❀",ntt:"✦"};
+function applyFlowerMotif(){var el=$(".scene-motif");if(el)el.textContent=MOTIFS[currentThemeKey]||"❀"}
 /* Kunci tema dipakai ulang beberapa entri katalog (jawa: Rustic Kayu/Love Chat/Jawa Keraton,
    bugis: Premium Gelap/Streaming/Koran/Bugis Makassar, navy: Tema iPhone/Boarding Pass),
    jadi pasangan TIDAK boleh dicari dari kunci tema saja — harus dari nama entri (catName).
@@ -1514,10 +1553,10 @@ function applyThemeVisual(name,catName,t){try{
 $$("#themeSel button").forEach(function(b){b.addEventListener("click",function(){applyTheme(b.dataset.theme,b.dataset.cat);toast("Tema diterapkan ke demo")})});
 
 /* FONT & SIZE */
-function setFont(f){$("#screen").style.setProperty("--name-font",f);$$("#fontGrid .fontopt").forEach(function(o){o.classList.toggle("sel",o.dataset.font===f)})}
+function setFont(f){var changed=currentFont!==f;currentFont=f;$("#screen").style.setProperty("--name-font",f);$$("#fontGrid .fontopt").forEach(function(o){o.classList.toggle("sel",o.dataset.font===f)});if(changed&&typeof markDemoLinkStale==="function")markDemoLinkStale()}
 $$("#fontGrid .fontopt").forEach(function(o){o.addEventListener("click",function(){setFont(o.dataset.font)})});
-$("#sizeRange").addEventListener("input",function(e){$("#screen").style.setProperty("--name-size",e.target.value+"px");$("#sizeVal").textContent=e.target.value+"px"});
-function resetCustom(){applyTheme("sage");applyFlower("mawar",false);applyDoor("gapura",false);applyOpener("bunga",false);$("#sizeRange").value=40;$("#screen").style.setProperty("--name-size","40px");$("#sizeVal").textContent="40px";toast("Direset ke Tema Sage")}
+$("#sizeRange").addEventListener("input",function(e){$("#screen").style.setProperty("--name-size",e.target.value+"px");$("#sizeVal").textContent=e.target.value+"px";if(typeof markDemoLinkStale==="function")markDemoLinkStale()});
+function resetCustom(){applyTheme("sage");applyFlower("mawar",false);applyDoor("gapura",false);applyOpener("bunga",false);$("#sizeRange").value=40;$("#screen").style.setProperty("--name-size","40px");$("#sizeVal").textContent="40px";if(typeof markDemoLinkStale==="function")markDemoLinkStale();toast("Direset ke Tema Sage")}
 
 /* FOTO MEMPELAI — unggah foto sendiri untuk sampul & kartu mempelai.
    Foto diperkecil di perangkat lalu ditanam sebagai data URI pada
@@ -1538,11 +1577,11 @@ function syncPhotoUI(){["cover","body"].forEach(function(slot){var e=photoEls(sl
  if(e.reset)e.reset.hidden=!custom;})}
 function setCustomPhoto(slot,dataUrl){customPhotos[slot]=dataUrl;var e=photoEls(slot);
  if(e.img){e.img.src=dataUrl;e.img.alt=slot==="cover"?"Foto mempelai pilihanmu di sampul undangan":"Foto mempelai pilihanmu di kartu mempelai"}
- syncPhotoUI()}
+ syncPhotoUI();if(typeof markDemoLinkStale==="function")markDemoLinkStale()}
 function resetPhoto(slot){customPhotos[slot]=null;var e=photoEls(slot);var src=lastThemePhotoSrc,alt=lastThemePhotoAlt;
  if(!src&&typeof COUPLE_IMG!=="undefined"&&typeof coupleSrc==="function"){var nm=($("#bodyThemeName")||{}).textContent;var slug=nm&&COUPLE_IMG[nm];if(slug){src=coupleSrc(slug);alt="Foto pasangan tema "+nm}}
  if(src&&e.img){e.img.src=src;if(alt)e.img.alt=alt}
- syncPhotoUI();toast(slot==="cover"?"Foto sampul kembali ke foto tema":"Foto kartu mempelai kembali ke foto tema")}
+ syncPhotoUI();if(typeof markDemoLinkStale==="function")markDemoLinkStale();toast(slot==="cover"?"Foto sampul kembali ke foto tema":"Foto kartu mempelai kembali ke foto tema")}
 function processPhotoFile(file){return new Promise(function(resolve,reject){
  var url=URL.createObjectURL(file);var img=new Image();
  img.onload=function(){try{
@@ -1725,24 +1764,199 @@ function calc(){var tier=+$("#calcTier").value,g=+$("#calcGuests").value;$("#cal
  var total=tier+extra;$("#calcTotal").textContent="Rp"+total.toLocaleString("id-ID");}
 $("#calcTier").addEventListener("change",calc);$("#calcGuests").addEventListener("input",calc);calc();
 
-/* ORDER + REFERRAL: kode dari alamat (?ref=KODE) ikut terkirim di pesan WA
-   pemesanan, supaya perujuknya ketahuan. Tanpa kode, pesan seperti biasa.
-   Tombol "Daftar jadi referral" sengaja tidak disentuh. */
+/* ORDER + REFERRAL: kode dari alamat (?ref=KODE) ikut tersimpan di tautan
+   demo yang dibuat pengunjung, supaya perujuknya ketahuan.
+   Semua tombol WhatsApp (pesan, melayang, daftar referral, kirim tautan
+   demo) disembunyikan sementara sampai nomor baru diberikan. */
 var REF_CODE=(function(){try{var r=new URLSearchParams(location.search).get("ref");
  if(!r)return "";r=r.trim().slice(0,40);
  return /^[A-Za-z0-9._-]+$/.test(r)?r:""}catch(e){return ""}})();
-function waOrderHref(msg){return "https://wa.me/6285771077006?text="+
- encodeURIComponent(msg+(REF_CODE?"\nKode referral: "+REF_CODE:""))}
 var chosenPaket="Terima Beres — Rp399rb";
-function setPaket(p){chosenPaket=p;var msg="Halo, saya mau pesan undangan digital paket "+p+". Mohon info langkah selanjutnya.";
- $("#waOrder").href=waOrderHref(msg);toast("Paket dipilih: "+p+" — lanjut ke form di bawah")}
+function setPaket(p){chosenPaket=p;toast("Paket dipilih: "+p)}
 if(REF_CODE){
- $("#waOrder").href=waOrderHref("Halo, saya mau pesan undangan digital paket "+chosenPaket+".");
- var waFloat=document.querySelector(".wa-float");
- if(waFloat)waFloat.href=waOrderHref("Halo, saya mau tanya undangan digital.");
  var refNote=$("#refNote");
- if(refNote){refNote.textContent="Kode referral "+REF_CODE+" akan ikut terkirim di pesan WhatsApp-mu.";refNote.hidden=false}
+ if(refNote){refNote.textContent="Kode referral "+REF_CODE+" ikut tersimpan di tautan demo-mu.";refNote.hidden=false}
 }
+
+/* TAUTAN DEMO — sesudah memilih tema, bunga/pintu, warna, dan font di panel
+   Atur Tampilan, pengunjung klik Generate Link. Semua pilihan itu disimpan
+   sebagai parameter di alamat situs live, lalu tautannya ditampilkan
+   untuk disalin (kode referral, kalau ada, ikut tersimpan di dalamnya).
+   Saat tautan dibuka, parameternya dibaca kembali dan demo langsung menampilkan
+   konfigurasi yang sama. Nilai parameter divalidasi satu-satu: yang tidak
+   dikenal diabaikan, halaman tetap jalan seperti biasa. */
+var DEMO_LINK_BASE="https://undangnikah.my.id/";
+var demoLinkGenerated=false;
+function markDemoLinkStale(){
+ if(!demoLinkGenerated)return;
+ demoLinkGenerated=false;
+ var result=$("#demoLinkResult"),stale=$("#demoLinkStale");
+ if(result)result.hidden=true;
+ if(stale)stale.hidden=false;
+}
+var DEMO_FONTS={
+ "Great Vibes":"'Great Vibes',cursive",
+ "Playfair Display":"'Playfair Display',serif",
+ "Cormorant Garamond":"'Cormorant Garamond',serif",
+ "Plus Jakarta Sans":"'Plus Jakarta Sans',sans-serif",
+ "Amiri":"'Amiri',serif",
+ "Noto Serif SC":"'Noto Serif SC',serif",
+ "Marcellus":"'Marcellus',serif",
+ "Cinzel":"'Cinzel',serif"
+};
+function demoFontName(stack){
+ for(var name in DEMO_FONTS)if(DEMO_FONTS[name]===stack)return name;
+ var first=String(stack||"").split(",")[0].replace(/['"]/g,"").trim();
+ return DEMO_FONTS[first]?first:"Great Vibes";
+}
+function demoHasCustomPhoto(){
+ return !!(typeof customPhotos!=="undefined"&&customPhotos&&(customPhotos.cover||customPhotos.body));
+}
+function demoChoiceSummary(){
+ var fd=flowerDef(currentFlower),dd=doorDef(currentDoor);
+ var flowerName=fd?fd.name:currentFlower,doorName=dd?dd.name:currentDoor;
+ var opener=currentOpener==="pintu"?(doorName.indexOf("Pintu ")===0?doorName:"Pintu "+doorName):("Bunga "+flowerName);
+ var font=demoFontName(currentFont);
+ var size=parseInt($("#sizeRange").value,10)||40;
+ var text="Tema: "+currentThemeCat+
+  "\nPembuka: "+opener+" · Jenis bunga: "+flowerName+" · Jenis pintu: "+doorName+
+  "\nWarna utama "+state["--p-primary"]+" · aksen "+state["--p-accent"]+" · latar "+state["--p-bg"]+" · teks "+state["--p-text"]+" · bunga "+state["--p-flower"]+
+  "\nFont: "+font+" ("+size+"px)";
+ if(demoHasCustomPhoto())text+="\nFoto unggahanmu tidak ikut di tautan ini — kirim fotonya terpisah lewat WhatsApp.";
+ return {font:font,size:size,text:text};
+}
+function generateDemoLink(){
+ var summary=demoChoiceSummary();
+ var params=new URLSearchParams();
+ params.set("demo","1");
+ if(REF_CODE)params.set("ref",REF_CODE);
+ params.set("tema",currentThemeKey);
+ params.set("temaNama",currentThemeCat);
+ params.set("pembuka",currentOpener);
+ params.set("bunga",currentFlower);
+ params.set("pintu",currentDoor);
+ params.set("warnaUtama",state["--p-primary"].replace(/^#/,"").toLowerCase());
+ params.set("warnaAksen",state["--p-accent"].replace(/^#/,"").toLowerCase());
+ params.set("warnaLatar",state["--p-bg"].replace(/^#/,"").toLowerCase());
+ params.set("warnaTeks",state["--p-text"].replace(/^#/,"").toLowerCase());
+ params.set("warnaBunga",state["--p-flower"].replace(/^#/,"").toLowerCase());
+ params.set("font",summary.font);
+ params.set("ukuran",String(summary.size));
+ var url=DEMO_LINK_BASE+"?"+params.toString()+"#demo";
+ var input=$("#demoLinkInput"),result=$("#demoLinkResult"),stale=$("#demoLinkStale"),
+     sum=$("#demoLinkSummary");
+ if(input)input.value=url;
+ if(sum)sum.textContent=summary.text;
+ if(stale)stale.hidden=true;
+ demoLinkGenerated=true;
+ if(result){result.hidden=false;result.scrollIntoView({behavior:"smooth",block:"nearest"})}
+ toast("Link demo dibuat — salin tautannya ya");
+}
+function copyDemoLink(){
+ var input=$("#demoLinkInput");if(!input||!input.value)return;
+ function fallback(){
+  input.focus();input.select();
+  try{document.execCommand("copy");toast("Link demo tersalin")}
+  catch(e){toast("Link demo terpilih — salin manual ya")}
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(input.value).then(function(){toast("Link demo tersalin")},fallback);
+ }else fallback();
+}
+(function initDemoLinkButtons(){
+ var gen=$("#btnGenerateLink"),copy=$("#btnCopyDemoLink");
+ if(gen)gen.addEventListener("click",generateDemoLink);
+ if(copy)copy.addEventListener("click",copyDemoLink);
+})();
+function validDemoColor(v){
+ if(!v)return null;
+ v=String(v).trim().replace(/^#/,"");
+ return /^[0-9a-fA-F]{6}$/.test(v)?"#"+v.toLowerCase():null;
+}
+function findCatalogEntry(name,theme){
+ if(typeof CATALOG==="undefined")return null;
+ for(var i=0;i<CATALOG.length;i++){
+  if(name&&CATALOG[i].name!==name)continue;
+  if(theme&&CATALOG[i].theme!==theme)continue;
+  return CATALOG[i];
+ }
+ return null;
+}
+/* Berkas HTML hasil unduhan menyimpan tema/font/ukuran terpilih di DOM;
+   baca kembali supaya Generate Link dari berkas itu tetap persis. */
+function syncDemoStateFromDom(){
+ var scr=$("#screen");
+ var bodyName=$("#bodyThemeName")?$("#bodyThemeName").textContent.trim():"";
+ var entry=findCatalogEntry(bodyName,null);
+ if(entry){currentThemeKey=entry.theme;currentThemeCat=entry.name}
+ if(scr){
+  var font=scr.style.getPropertyValue("--name-font").trim();
+  if(font)currentFont=font;
+  var size=parseInt(scr.style.getPropertyValue("--name-size"),10);
+  if(!isNaN(size)){
+   size=Math.max(24,Math.min(52,size));
+   $("#sizeRange").value=size;$("#sizeVal").textContent=size+"px";
+  }
+ }
+}
+function restoreDemoFromUrl(){
+ var params;
+ try{params=new URLSearchParams(location.search)}catch(e){return}
+ var configKeys=["tema","temaNama","pembuka","bunga","pintu","warnaUtama","warnaAksen","warnaLatar","warnaTeks","warnaBunga","font","ukuran"];
+ var hasConfig=configKeys.some(function(k){return params.has(k)});
+ if(!hasConfig)return;
+ var applied=false;
+ var tema=params.get("tema"),temaNama=params.get("temaNama"),entry=null;
+ if(tema&&!THEMES[tema])tema=null;
+ if(temaNama)entry=findCatalogEntry(temaNama,null);
+ if(entry&&(!tema||entry.theme===tema))tema=entry.theme;
+ else if(entry&&tema&&entry.theme!==tema)entry=null;
+ if(tema&&THEMES[tema]){
+  if(!entry)entry=findCatalogEntry(THEME_DEFAULT_CAT[tema],tema)||findCatalogEntry(null,tema);
+  applyTheme(tema,entry?entry.name:undefined);applied=true;
+ }else if(entry){applyTheme(entry.theme,entry.name);applied=true}
+ var bunga=params.get("bunga");
+ if(bunga&&FLOWERS.some(function(f){return f.id===bunga})){applyFlower(bunga,false);applied=true}
+ var pintu=params.get("pintu");
+ if(pintu&&DOORS.some(function(d){return d.id===pintu})){applyDoor(pintu,false);applied=true}
+ var pembuka=params.get("pembuka");
+ if(pembuka==="bunga"||pembuka==="pintu"){applyOpener(pembuka,false);applied=true}
+ else applyOpener(currentOpener,false);
+ [["warnaUtama","--p-primary"],["warnaAksen","--p-accent"],["warnaLatar","--p-bg"],
+  ["warnaTeks","--p-text"],["warnaBunga","--p-flower"]].forEach(function(pair){
+   var c=validDemoColor(params.get(pair[0]));
+   if(c){applyRole(pair[1],c);applied=true}
+  });
+ ROLES.forEach(function(r){syncChip(r.key)});
+ var font=params.get("font");
+ if(font&&DEMO_FONTS[font]){setFont(DEMO_FONTS[font]);applied=true}
+ var ukuran=parseInt(params.get("ukuran"),10);
+ if(!isNaN(ukuran)){
+  ukuran=Math.max(24,Math.min(52,ukuran));
+  $("#sizeRange").value=ukuran;
+  $("#screen").style.setProperty("--name-size",ukuran+"px");
+  $("#sizeVal").textContent=ukuran+"px";
+  applied=true;
+ }
+ if(!applied)return;
+ closeCover();
+ demoLinkGenerated=false;
+ var result=$("#demoLinkResult"),stale=$("#demoLinkStale");
+ if(result)result.hidden=true;
+ if(stale)stale.hidden=true;
+ if(params.get("demo")==="1"||location.hash==="#demo"){
+  var demo=document.getElementById("demo");
+  if(demo){
+   var root=document.documentElement,prev=root.style.scrollBehavior;
+   root.style.scrollBehavior="auto";
+   demo.scrollIntoView({block:"start"});
+   root.style.scrollBehavior=prev;
+  }
+ }
+ toast("Pilihan demo dari tautan sudah diterapkan");
+}
+syncDemoStateFromDom();
+restoreDemoFromUrl();
 
 genLinks(true);
 
@@ -1754,7 +1968,25 @@ async function downloadHTML(){
  if(dlBusy)return;dlBusy=true;
  toast("Menyiapkan file mandiri — gambar sedang di-embed…");
  try{
+  /* Hasil Generate Link tidak ikut ke berkas unduhan: tautan lama di berkas
+     itu bisa tidak lagi sesuai pilihan yang tersimpan di dalamnya. */
+  var demoResult=$("#demoLinkResult"),demoSummary=$("#demoLinkSummary"),
+      demoInput=$("#demoLinkInput"),demoStale=$("#demoLinkStale");
+  var savedDemo={
+   resultHidden:demoResult?demoResult.hidden:true,
+   summary:demoSummary?demoSummary.textContent:"",
+   input:demoInput?demoInput.value:"",
+   staleHidden:demoStale?demoStale.hidden:true
+  };
+  if(demoResult)demoResult.hidden=true;
+  if(demoSummary)demoSummary.textContent="";
+  if(demoInput)demoInput.value="";
+  if(demoStale)demoStale.hidden=true;
   var html="<!doctype html>\n"+document.documentElement.outerHTML;
+  if(demoResult)demoResult.hidden=savedDemo.resultHidden;
+  if(demoSummary)demoSummary.textContent=savedDemo.summary;
+  if(demoInput)demoInput.value=savedDemo.input;
+  if(demoStale)demoStale.hidden=savedDemo.staleHidden;
    /* Sampul di berkas mandiri selalu mulai tertutup, supaya pembuka pilihan
       (data-opener + data-door/data-flower pada #screen) langsung terlihat
       saat berkas dibuka. */
